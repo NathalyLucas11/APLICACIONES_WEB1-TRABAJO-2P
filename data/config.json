@@ -1,0 +1,13 @@
+{
+  "sistema": {
+    "nombre": "Sistema de Control de Asistencia Docentes ULEAM",
+    "version": "3.0.0-vue",
+    "fecha_creacion": "2025-01-01"
+  },
+  "universidad": {
+    "nombre_completo": "Universidad Laica Eloy Alfaro de Manabí",
+    "siglas": "ULEAM",
+    "logo_principal": "/logo_uleam.png",
+    "logo_vertical": "/LOGO-ULEAM-VERTICALL.png"
+  }
+}

@@ -1,0 +1,762 @@
+
+
+/* ============================================
+   ESTILOS GLOBALES - SISTEMA ASISTENCIA ULEAM
+   ============================================ */
+
+/* 1. RESET Y ESTILOS BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), 
+              url('/fondo_uleam.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* 2. ESTILOS DE ENCABEZADO DASHBOARD */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5ffd1;
+  padding: 5px 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-nombre {
+  display: flex;
+  align-items: center;
+}
+
+.logo-header {
+  width: 100px;
+  margin-right: 18px;
+}
+
+.nombre-docente {
+  font-size: 28px;
+  font-weight: 700;
+  color: #b71c1c;
+  letter-spacing: 1px;
+  text-align: center;
+  text-shadow: 1px 1px 3px #f8bbbb;
+  margin-top: 6px;
+}
+
+.cerrar-sesion {
+  color: #757575;
+  text-decoration: none;
+  font-size: 16px;
+  background: #ffeaea;
+  border: 1px solid #e2252b;
+  border-radius: 6px;
+  padding: 7px 20px;
+  transition: background 0.2s, color 0.2s;
+  margin-left: 24px;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.cerrar-sesion:hover {
+  background: #e2252b;
+  color: #fff;
+}
+
+/* 3. MENÚ DE NAVEGACIÓN */
+.menu-nav {
+  margin: 0;
+  padding: 0 0 0 16px;
+  background: #1a8d1f;
+  display: flex;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 60px;
+  z-index: 999;
+}
+
+.menu-nav a {
+  color: #606c38;
+  background: #d8e7a3;
+  text-decoration: none;
+  margin: 7px 7px 7px 0;
+  padding: 5px 15px;
+  border-radius: 4px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.menu-nav a.activo,
+.menu-nav a:hover {
+  background: #b7d32c;
+  color: #fff;
+}
+
+/* 4. CONTENEDORES PRINCIPALES */
+.main-content,
+.asignaturas-main {
+  max-width: 1200px;
+  margin: 32px auto;
+  background: #fff;
+  border-radius: 7px;
+  padding: 32px 30px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+
+.asignaturas-main {
+  padding: 32px 34px;
+}
+
+/* 5. TÍTULOS */
+h1, h2, h3, h4, h5, h6 {
+  color: #333;
+}
+
+.titulo-main {
+  font-size: 23px;
+  margin-bottom: 28px;
+  color: #333;
+}
+
+.resumen-titulo {
+  color: #e2252b;
+  font-size: 20px;
+  margin: 0 0 22px 2px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* 6. TARJETAS DE ASIGNATURAS */
+.tarjetas-asignaturas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.asignatura-card {
+  background: #fff;
+  border-radius: 7px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  width: 270px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.asignatura-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.img-asignatura {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.btn-asistencia {
+  background: #e2252b;
+  color: #fff;
+  border: none;
+  width: 100%;
+  padding: 8px 0;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  position: absolute;
+  top: 110px;
+  left: 0;
+  font-family: inherit;
+}
+
+.btn-asistencia:hover {
+  background: #b6181c;
+}
+
+.info-asignatura {
+  padding: 24px 18px 14px 18px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nombre {
+  margin: 0 0 7px 0;
+  font-size: 17px;
+  color: #243b74;
+}
+
+/* 7. TABLAS */
+.tabla-asistencia,
+.tabla-historial,
+.tabla-reporte {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 25px;
+  background: #fbfbfb;
+}
+
+.tabla-asistencia th,
+.tabla-asistencia td,
+.tabla-historial th,
+.tabla-historial td,
+.tabla-reporte th,
+.tabla-reporte td {
+  padding: 10px 7px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 16px;
+}
+
+.tabla-asistencia th,
+.tabla-historial th,
+.tabla-reporte th {
+  background: #f0f2e7;
+  color: #627059;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tabla-asistencia tr:hover,
+.tabla-historial tbody tr:hover,
+.tabla-reporte tbody tr:hover {
+  background: #f8fce7;
+}
+
+/* 8. CHECKBOXES */
+.chk-falta {
+  width: 23px;
+  height: 23px;
+  accent-color: #e2252b;
+  cursor: pointer;
+}
+
+/* 9. BOTONES */
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.guardar-btn {
+  background: #a0c92e;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 13px 24px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 7px rgba(102, 140, 25, 0.05);
+  transition: background 0.18s;
+}
+
+.guardar-btn:hover {
+  background: #7f9e22;
+}
+
+/* 10. TARJETAS DE RESUMEN (Dashboard) */
+.tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.tarjeta {
+  flex: 1 1 250px;
+  background: #fafafa;
+  border: 1px solid #ececec;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+}
+
+.tarjeta-header {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 11px 22px;
+  background: #f8f8f8;
+  border-bottom: 1px solid #eee;
+}
+
+.tarjeta-detalle {
+  padding: 16px 22px;
+  font-size: 26px;
+  color: #5b891a;
+  display: none;
+}
+
+.tarjeta-detalle.mostrar {
+  display: block;
+}
+
+/* 11. FILTROS */
+.filtros,
+.filtros-reporte {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #f7fae3;
+  padding: 20px 23px 15px 23px;
+  border-radius: 6px;
+  margin-bottom: 26px;
+  align-items: flex-end;
+}
+
+.filtros label,
+.filtros-reporte label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: #556837;
+  font-weight: 600;
+}
+
+.filtros select,
+.filtros-reporte select,
+.filtros-reporte input[type="date"] {
+  margin-top: 5px;
+  padding: 7px 11px;
+  border-radius: 3px;
+  border: 1px solid #bcd859;
+  font-size: 15px;
+  background: white;
+}
+
+/* 12. BOTONES DE FILTRADO */
+#btnBuscar,
+.btn-filtrar {
+  font-size: 16px;
+  padding: 8px 22px;
+  background: #9ec826;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 12px;
+  margin-top: 5px;
+  transition: background 0.17s;
+}
+
+#btnBuscar:hover,
+.btn-filtrar:hover {
+  background: #7da932;
+}
+
+/* 13. ESTADOS EN TABLAS */
+.estado-presente {
+  color: #63a518;
+  font-weight: 700;
+}
+
+.estado-falta {
+  color: #e2252b;
+  font-weight: 700;
+}
+
+/* 14. ACCIONES DE REPORTE */
+.acciones-reporte {
+  display: flex;
+  gap: 14px;
+  margin: 0 0 18px 3px;
+  flex-wrap: wrap;
+}
+
+.acciones-reporte button {
+  background: #dadac7;
+  color: #333;
+  border: none;
+  border-radius: 3px;
+  padding: 9px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s;
+  border: 1px solid #d3e395;
+}
+
+.acciones-reporte button:hover {
+  background: #b6da68;
+}
+
+/* 15. FORMULARIOS DE PERFIL */
+.perfil-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.perfil-section {
+  border: 1px solid #c7e09a;
+  border-radius: 6px;
+  padding: 15px 20px 10px 20px;
+  margin-bottom: 0;
+}
+
+.perfil-section legend {
+  font-weight: 700;
+  color: #689100;
+  font-size: 16px;
+}
+
+.perfil-section label {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select {
+  margin-top: 6px;
+  padding: 7px 11px;
+  border-radius: 3px;
+  border: 1px solid #c5d279;
+  font-size: 15px;
+  width: 100%;
+  font-family: inherit;
+}
+
+input[readonly] {
+  background: #f3f4e9;
+  cursor: not-allowed;
+}
+
+.nota-campo {
+  font-size: 12px;
+  color: #955c2e;
+  margin-top: 2px;
+}
+
+/* 16. ACCIONES DE PERFIL */
+.acciones-perfil {
+  display: flex;
+  gap: 14px;
+  justify-content: flex-end;
+  margin-top: 5px;
+  flex-wrap: wrap;
+}
+
+.editar-btn,
+.guardar-btn,
+.cancelar-btn {
+  padding: 11px 26px;
+  border: none;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+
+.editar-btn {
+  background: #95db35;
+  color: #fff;
+}
+
+.editar-btn:hover {
+  background: #7da932;
+}
+
+.guardar-btn {
+  background: #29a15a;
+  color: #fff;
+}
+
+.guardar-btn:hover {
+  background: #227f47;
+}
+
+.cancelar-btn {
+  background: #e57b53;
+  color: #fff;
+}
+
+.cancelar-btn:hover {
+  background: #ae5c34;
+}
+
+/* 17. LOGIN/REGISTRO */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: 340px;
+  padding: 30px 25px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.logo {
+  width: 95px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  color: #e2252b;
+  margin: 0;
+}
+
+.subtitulo {
+  color: #757575;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.opciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+a {
+  color: #7da933;
+  text-decoration: none;
+}
+
+/* 18. RESPONSIVE */
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-direction: column;
+    padding: 10px;
+  }
+  
+  .logo-nombre {
+    flex-direction: column;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  
+  .logo-header {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+  
+  .menu-nav {
+    justify-content: center;
+    padding: 10px;
+  }
+  
+  .menu-nav a {
+    margin: 5px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  
+  .tarjetas-asignaturas {
+    justify-content: center;
+  }
+  
+  .asignatura-card {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .filtros,
+  .filtros-reporte {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .acciones-reporte,
+  .acciones-perfil {
+    justify-content: center;
+  }
+  
+  .main-content,
+  .asignaturas-main {
+    margin: 15px;
+    padding: 20px;
+  }
+}
+
+/* 19. UTILIDADES */
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.p-20 {
+  padding: 20px;
+}
+
+/* 20. ANIMACIONES */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* 21. SCROLLBAR PERSONALIZADA */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a8d1f;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #157518;
+}
+
+/* 22. ESTADOS DE PORCENTAJE (Reportes) */
+.excelente {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.bueno {
+  color: #17a2b8;
+  font-weight: bold;
+}
+
+.regular {
+  color: #ffc107;
+  font-weight: bold;
+}
+
+.bajo {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+/* 23. MENSAJES DE ALERTA */
+.mensaje-alerta {
+  padding: 15px;
+  border-radius: 5px;
+  margin: 20px 0;
+  text-align: center;
+  font-weight: bold;
+}
+
+.mensaje-alerta.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.mensaje-alerta.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.mensaje-alerta.info {
+  background-color: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+/* 24. ESTILOS ESPECÍFICOS PARA FORMULARIOS */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #555;
+}
+
+/* 25. ESTILOS PARA TABLAS RESPONSIVAS */
+.tabla-historial-seccion,
+.tabla-reporte-seccion {
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
+/* 26. PAGINACIÓN */
+.paginacion {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 27. ESTILOS PARA RESÚMENES */
+.resumen-asistencia,
+.resumen-reporte {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 5px;
+  margin-top: 20px;
+}
+
+.resumen-stats {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #6c757d;
+  margin-bottom: 5px;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1a8d1f;
+}
+
